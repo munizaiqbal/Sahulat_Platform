@@ -1,0 +1,125 @@
+{
+  "info": {
+    "name": "Sahulat Services Platform API",
+    "description": "Complete REST API collection for Sahulat (Auth/RBAC, Services, Provider Onboarding & Cloudinary Uploads, Booking Lifecycle, Idempotent Wallet Payments, Smart Polling Notifications, Reviews, and Admin Analytics).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "bookingId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Auth - Register Customer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Hina Malik\",\n  \"email\": \"hina@sahulat.pk\",\n  \"password\": \"Sahulat@2026\",\n  \"role\": \"customer\",\n  \"phone\": \"+92 300 1234567\",\n  \"area\": \"Gulshan-e-Iqbal\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/register"
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"customer@sahulat.pk\",\n  \"password\": \"Sahulat@2026\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "Services - List & Filter",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/services?category=Home%20Services&page=1&limit=10"
+      }
+    },
+    {
+      "name": "Bookings - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"serviceId\": \"<SERVICE_ID>\",\n  \"providerId\": \"<PROVIDER_USER_ID>\",\n  \"area\": \"Gulshan-e-Iqbal\",\n  \"address\": \"House 12, Block 13-D, Gulshan-e-Iqbal\",\n  \"scheduledDate\": \"2026-12-10\",\n  \"timeSlot\": \"11:00 - 13:00\",\n  \"notes\": \"Split AC service\"\n}"
+        },
+        "url": "{{baseUrl}}/bookings"
+      }
+    },
+    {
+      "name": "Bookings - Public Track",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/bookings/track/SH-2026-0001"
+      }
+    },
+    {
+      "name": "Provider - Upload Document (Multipart)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "docType", "value": "CNIC", "type": "text" },
+            { "key": "document", "type": "file", "src": "" }
+          ]
+        },
+        "url": "{{baseUrl}}/providers/documents"
+      }
+    },
+    {
+      "name": "Payments - Pay Booking (Idempotent)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Idempotency-Key", "value": "postman-key-0001" }
+        ],
+        "url": "{{baseUrl}}/payments/bookings/{{bookingId}}/pay"
+      }
+    },
+    {
+      "name": "Notifications - Poll Incremental",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/notifications"
+      }
+    },
+    {
+      "name": "Admin - Analytics",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/admin/analytics"
+      }
+    },
+    {
+      "name": "Admin - Export CSV",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/admin/bookings/export"
+      }
+    }
+  ]
+}

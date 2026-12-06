@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light Mode: Dark Olive Green on Light Background */
+:root {
+  --bg-page: #F6F7F4;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #EEF2EB;
+  --text-primary: #141B12;
+  --text-secondary: #4A5547;
+  --border-subtle: #D8DFD4;
+  --brand-primary: #2F4829;
+  --brand-primary-fg: #FFFFFF;
+  --brand-hover: #23371E;
+  --brand-accent: #3D5A36;
+  --brand-soft: #E4ECE0;
+  --state-success: #2F4829;
+  --state-warning: #B45309;
+  --state-error: #B91C1C;
+
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-urdu: 'Noto Nastaliq Urdu', serif;
+
+  color-scheme: light;
+}
+
+/* Dark Mode: Light Green on Dark Background */
+.dark {
+  --bg-page: #090B09;
+  --bg-surface: #111411;
+  --bg-elevated: #171C17;
+  --text-primary: #F3F6F2;
+  --text-secondary: #9BA698;
+  --border-subtle: #232A22;
+  --brand-primary: #95D582;
+  --brand-primary-fg: #090B09;
+  --brand-hover: #A9E398;
+  --brand-accent: #95D582;
+  --brand-soft: #1A2618;
+  --state-success: #95D582;
+  --state-warning: #FBBF24;
+  --state-error: #F87171;
+
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-urdu {
+    font-family: var(--font-urdu);
+    line-height: 2.1;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--brand-accent);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    color-scheme: light !important;
+  }
+}
