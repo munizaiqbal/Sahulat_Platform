@@ -19,8 +19,8 @@ export default function MainLayout({ children }) {
             <span className="font-semibold text-[var(--brand-accent)]">Sahulat</span>
             <span aria-hidden="true">·</span>
             <span className="font-urdu text-sm text-[var(--text-primary)]">سہولت</span>
-            <span aria-hidden="true">·</span>
-            <span>Karachi & Lahore</span>
+           
+          
           </div>
 
           <div className="flex items-center gap-2.5">
@@ -34,12 +34,12 @@ export default function MainLayout({ children }) {
               {theme === 'dark' ? (
                 <>
                   <Sun className="w-3.5 h-3.5 text-[var(--brand-accent)]" aria-hidden="true" />
-                  <span>Light · Dark Olive</span>
+              
                 </>
               ) : (
                 <>
                   <Moon className="w-3.5 h-3.5 text-[var(--brand-accent)]" aria-hidden="true" />
-                  <span>Dark · Light Green</span>
+               
                 </>
               )}
             </button>
